@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f1b">
+<meta name="description" content="Explore a three-dimensional replay of GBS research, review, revision and publication with synthetic data.">
+<title>GBS — Research Floor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b1321'/%3E%3Cpath fill='%235ce9bd' d='M6 30h6l3-12H9zm9 0h6l4-18h-6zm9 0h6l6-24h-6z'/%3E%3C/svg%3E">
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 34 30" aria-hidden="true"><path fill="currentColor" d="M0 28h7l3-13H3zm10 0h7l5-20h-7zm10 0h7L34 1h-7z"/></svg>GBS</div>
+  <span class="product">Research Floor</span>
+  <div class="fill"></div>
+  <span id="sim"><i></i><span data-ko="가상 데이터" data-en="Synthetic data"></span></span>
+  <button id="language" class="plain"></button>
+  <a id="github" href="https://github.com/parkpython/gbs-research-floor" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"></a>
+</header>
+<main>
+  <section class="desk">
+    <div class="topbar">
+      <div class="selector">
+        <div class="tiny">SCENARIO</div>
+        <div class="pick"><span id="scenarioName"></span><span data-icon="down"></span></div>
+        <select id="scenario" aria-label="Scenario"></select>
+      </div>
+      <div class="tools">
+        <button data-control="out" data-icon="minus" data-label="축소|Zoom out"></button>
+        <button data-control="in" data-icon="plus" data-label="확대|Zoom in"></button>
+        <button data-control="home" data-icon="home" data-label="시점 초기화|Reset camera"></button>
+        <button id="cover" data-icon="photo" data-label="3D 조감도 저장|Save 3D cover"></button>
+        <button id="expand" data-icon="expand" data-label="크게 보기|Theater mode"></button>
+      </div>
+    </div>
+    <div id="stage">
+      <canvas id="floor" tabindex="0" aria-label="3D office"></canvas>
+      <div id="pins"></div>
+      <span id="hint"></span>
+    </div>
+    <div class="transport">
+      <div class="seek"><div id="rail"></div><input type="range" id="scrub" min="0" step=".01" value="0" aria-label="Timeline"></div>
+      <div class="controls">
+        <button id="prev" data-icon="prev" data-label="이전 단계|Previous"></button>
+        <button id="play"></button>
+        <button id="next" data-icon="next" data-label="다음 단계|Next"></button>
+        <span id="time"></span>
+        <span class="fill"></span>
+        <button id="speed" data-label="재생 속도|Speed">1×</button>
+        <button id="reset" data-icon="reset" data-label="처음부터 재생|Restart"></button>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <nav>
+      <button id="eventsTab" data-ko="실행 기록" data-en="Run history"></button>
+      <button id="promptTab" data-ko="에이전트 지침" data-en="Instructions"></button>
+    </nav>
+    <section id="log">
+      <div class="loghead"><span class="tiny">RUN LOG</span><span id="counter"></span></div>
+      <div id="events"></div>
+    </section>
+    <section id="prompt" hidden></section>
+    <div class="reportbox">
+      <div id="checks"></div>
+      <button id="report"></button>
+    </div>
+  </aside>
+</main>
+<dialog id="paper"><button id="close" data-icon="close" data-label="닫기|Close"></button><div id="sheet"></div></dialog>
+<noscript>JavaScript is required to replay this simulation.</noscript>
+<script>/* SCRIPT */</script>
+</body>
+</html>

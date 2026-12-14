@@ -1,0 +1,13 @@
+{
+  "name": "gbs-research-floor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "start": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1"
+  },
+  "dependencies": { "three": "0.186.0" },
+  "devDependencies": { "esbuild": "0.27.3" }
+}
