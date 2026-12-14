@@ -1,5 +1,7 @@
 # GBS Research Floor
 
+[![GBS Research Floor — 다섯 역할이 협업하는 3D 리서치 오피스](gbs-floor.png)](https://parkpython.github.io/gbs-research-floor/)
+
 **100종목을 조사했는데 합계가 103이라면, 누가 발행을 멈출까?**
 
 [3D 데모 실행](https://parkpython.github.io/gbs-research-floor/) · [English demo](https://parkpython.github.io/gbs-research-floor/?lang=en) · [실행 규칙](engine.js) · [테스트](engine.test.js)

@@ -40,7 +40,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(324px,26.5vw,406px);
 #floor:active{cursor:grabbing}
 #pins{pointer-events:none}
 .pin{position:absolute;left:0;top:0;background:#081326f5;border-radius:7px;color:#eff7ff;font-size:12px;letter-spacing:.1px;font-weight:670;padding:6px 10px;pointer-events:auto;gap:7px;box-shadow:0 5px 10px #03081466;border:1px solid color-mix(in srgb,var(--tone) 42%,#182a41);white-space:nowrap}
-.pin::after{content:"";height:9px;width:1px;background:var(--tone);opacity:.85;position:absolute;top:100%;left:50%}
+.pin::after{content:"";height:9px;width:1px;background:var(--tone);opacity:.85;position:absolute;top:100%;left:calc(50% + var(--stem,0px))}
 .pin.on,.pin:hover:enabled{background:var(--tone);color:#091424;border-color:var(--tone);box-shadow:0 0 20px color-mix(in srgb,var(--tone) 40%,transparent)}
 .pin.on i,.pin:hover i{background:#0c1c31;box-shadow:none}
 #hint{position:absolute;bottom:2px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:7px;color:#92a9c7;font-size:12px;pointer-events:none;text-shadow:0 1px 4px #000}

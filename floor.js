@@ -331,13 +331,22 @@ export function makeFloor(canvas,labels,onSelect,reduce){
       screenPos[key]={x:(1+pt.x)*width/2,y:(1-pt.y)*height/2}
       const label=labels[key],pos=markers[key].clone().project(camera)
       const w=label.offsetWidth/2,h=label.offsetHeight
-      const x=clamp((pos.x+1)*width/2,w+6,width-w-6)
-      let y=(1-pos.y)*height/2-9
-      for(let j=0;j<4;j++){
-        const coll=used.find(a=>Math.abs(x-a.x)<w+a.w+5&&Math.abs(y-a.y)<h+5)
-        if(!coll)break
-        y=coll.y-h-6
+      const anchorX=(pos.x+1)*width/2, anchorY=(1-pos.y)*height/2-9
+      // Resolve crowding locally. Offset sideways first so a small viewport
+      // never pushes the front row's labels up across other workstations.
+      const bound=n=>clamp(n,w+6,width-w-6)
+      let x=bound(anchorX),y=anchorY
+      const overlap=(xx,yy)=>used.find(a=>Math.abs(xx-a.x)<w+a.w+4&&Math.abs(yy-a.y)<h+4)
+      const hit=overlap(x,y)
+      if(hit){
+        const direction=x>=hit.x?1:-1
+        const gap=hit.w+w+6
+        const opts=[ [bound(hit.x+direction*gap),y], [x,hit.y+h+5], [x,hit.y-h-5],
+          [bound(hit.x-direction*gap),y] ]
+        const choice=opts.find(([xx,yy])=>!overlap(xx,yy)&&yy>h&&yy<height&&Math.abs(xx-anchorX)<65)
+        if(choice) [x,y]=choice
       }
+      label.style.setProperty('--stem',clamp(anchorX-x,4-w,w-4)+'px')
       label.hidden=false
       label.style.visibility=pt.z>1||Math.abs(pt.x)>1.04||y<0||y>height?'hidden':'visible'
       label.style.transform='translate3d('+Math.round(x-w)+'px,'+Math.round(y-h)+'px,0)'
